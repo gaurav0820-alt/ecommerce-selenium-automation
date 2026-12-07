@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {"category": "Women", "sub_category": "Dress", "expected_title": "Women - Dress Products"},
+    {"category": "Women", "sub_category": "Tops", "expected_title": "Women - Tops Products"},
+    {"category": "Men", "sub_category": "Tshirts", "expected_title": "Men - Tshirts Products"},
+    {"category": "Kids", "sub_category": "Dress", "expected_title": "Kids - Dress Products"}
+  ],
+  "brands": ["Polo", "H&M", "Madame", "Biba"]
+}
