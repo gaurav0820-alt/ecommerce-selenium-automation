@@ -1,0 +1,18 @@
+{
+  "total": 62,
+  "by_feature": {
+    "Cart": 7,
+    "Checkout": 3,
+    "Contact and Static Pages": 3,
+    "Home Page": 11,
+    "Login": 10,
+    "Products": 23,
+    "Sign Up": 5
+  },
+  "by_tag": {
+    "smoke": 7,
+    "regression": 55,
+    "e2e": 3,
+    "api": 1
+  }
+}
