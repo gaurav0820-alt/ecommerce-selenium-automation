@@ -1,0 +1,32 @@
+name: UI tests
+
+# Run from the Actions tab: Actions -> UI tests -> Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "pytest marker to run"
+        default: "smoke"
+        type: choice
+        options: [smoke, regression, e2e]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests (headless Chrome)
+        run: pytest -m "${{ inputs.suite || 'smoke' }}" --browser chrome --headless -n 4
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/
+            logs/
